@@ -1,6 +1,6 @@
 # InferFlow — Inference studio
 
-**Local-development engineering project** · v2 · [Architecture](docs/ARCHITECTURE.md) · [Operations](docs/OPERATIONS.md)
+[Architecture](docs/ARCHITECTURE.md) · [Operations](docs/OPERATIONS.md)
 
 OpenAI-shaped HTTP gateway, least-load worker selection and bounded static batching.
 
