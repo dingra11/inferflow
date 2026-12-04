@@ -1,0 +1,18 @@
+services:
+  worker1:
+    build:
+      context: .
+      args: {REAL_MODEL: "${REAL_MODEL:-0}"}
+    environment: {MODEL_ID: "${MODEL_ID:-demo}", MODEL_DEVICE: "${MODEL_DEVICE:-cpu}"}
+    command: [uvicorn, worker:app, --host, 0.0.0.0, --port, '8101']
+  worker2:
+    build:
+      context: .
+      args: {REAL_MODEL: "${REAL_MODEL:-0}"}
+    environment: {MODEL_ID: "${MODEL_ID:-demo}", MODEL_DEVICE: "${MODEL_DEVICE:-cpu}"}
+    command: [uvicorn, worker:app, --host, 0.0.0.0, --port, '8102']
+  gateway:
+    build: .
+    environment: {WORKERS: 'http://worker1:8101,http://worker2:8102', INFERFLOW_API_KEY: "${INFERFLOW_API_KEY:-}"}
+    command: [uvicorn, gateway:app, --host, 0.0.0.0, --port, '8100']
+    ports: ['127.0.0.1:8100:8100']
